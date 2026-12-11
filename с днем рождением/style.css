@@ -1,0 +1,145 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #16002e, #590078, #b52b9c);
+  color: white;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 550px;
+  padding: 40px 25px;
+  text-align: center;
+  border: 1px solid #ffb7f5;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 50px #ff45e6;
+  animation: appear 1.5s ease;
+}
+
+.crown {
+  font-size: 55px;
+  animation: float 2s infinite ease-in-out;
+}
+
+.small {
+  letter-spacing: 5px;
+  color: #ffc5f6;
+  margin: 15px;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 43px);
+  text-shadow: 0 0 20px #ff5cde;
+}
+
+h2 {
+  margin-top: 15px;
+  font-size: clamp(35px, 7vw, 55px);
+  color: #ff9bea;
+  text-shadow: 0 0 20px #ff00d4;
+}
+
+.cake {
+  font-size: 95px;
+  margin: 25px;
+  animation: bounce 2s infinite;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #ffe2fb;
+}
+
+button {
+  margin-top: 30px;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ff46c8, #a34bff);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff48db;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+#giftMessage {
+  margin-top: 20px;
+  color: #ffd6f8;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #eeb9ff;
+}
+
+.balloons span {
+  position: absolute;
+  bottom: -120px;
+  font-size: 55px;
+  animation: rise 10s infinite linear;
+}
+
+.balloons span:nth-child(1) { left: 10%; }
+.balloons span:nth-child(2) { left: 35%; animation-delay: 2s; }
+.balloons span:nth-child(3) { left: 70%; animation-delay: 4s; }
+.balloons span:nth-child(4) { left: 90%; animation-delay: 1s; }
+
+.heart {
+  position: absolute;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes rise {
+  to { transform: translateY(-120vh) rotate(30deg); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 30px 17px; }
+  .message { font-size: 16px; }
+}
